@@ -97,7 +97,7 @@ function renderStats() {
     list
       .map(
         f =>
-          `<div class="srow${f.alive ? '' : ' dead'}"><img src="${portrait(f.d)}" alt=""><span>${f.d.n} <small>${'★'.repeat(f.star)}</small></span><b>${Math.round(f[stM]).toLocaleString(LOC())}</b><i class="sb"><i style="width:${(f[stM] / mx) * 100}%;background:${gcol(f.d)}"></i></i></div>`,
+          `<div class="srow${f.alive ? '' : ' dead'}"><img src="${portrait2d(f.d)}" alt=""><span>${f.d.n} <small>${'★'.repeat(f.star)}</small></span><b>${Math.round(f[stM]).toLocaleString(LOC())}</b><i class="sb"><i style="width:${(f[stM] / mx) * 100}%;background:${gcol(f.d)}"></i></i></div>`,
       )
       .join('');
 }

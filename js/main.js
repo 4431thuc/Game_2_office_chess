@@ -19,6 +19,7 @@ function start(data) {
   $('#dmgBtn').setAttribute('aria-pressed', SET.dmg);
   setAudio();
   if (data && data.P) P = loadP(data.P);
+  if (window.R3D) R3D.init();
   drawBG();
   const g = data && data.G && data.G.board ? data.G : loadGame();
   if (g && g.board && !g.over) {

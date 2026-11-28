@@ -395,4 +395,147 @@ const VIS = {
     });
     return 0.5;
   },
+  /* ---------- tướng 1–2 vàng bổ sung ---------- */
+  thoson: (f, t) => {
+    fx({
+      k: 'cone',
+      x: f.px,
+      y: f.py - 24,
+      a: Math.atan2(t.py - f.py, t.px - f.px),
+      len: Math.hypot(t.px - f.px, t.py - f.py),
+      c: '#ff4fa0',
+      d: 0.45,
+      fill: 1,
+    });
+    later(0.3, () => {
+      fx({ k: 'splat', x: t.px, y: t.py, r: CELL * 1.2, c: 'rgba(255,79,160,.75)', d: 1.2, seed: Math.random() * 99 });
+      burst(t.px, t.py - 20, ['#ff4fa0', '#38e0ff', '#ffd21f'], 18, 170, { sz: 4, d: 0.5 });
+      sfx('splash');
+    });
+    sfx('whoosh');
+    return 0.3;
+  },
+  thodien: (f, t) => {
+    fx({ k: 'bolt', x1: f.px, y1: f.py - 30, x2: t.px, y2: t.py - 20, c: '#38e0ff', d: 0.45 });
+    later(0.15, () => {
+      fx({ k: 'ring', x: t.px, y: t.py - 20, r: 40, c: '#38e0ff', d: 0.4 });
+      burst(t.px, t.py - 20, ['#38e0ff', '#ffffff', '#ffd21f'], 14, 200, { g: 0, sz: 3, d: 0.4 });
+      stampT(t.px, t.py - 66, L('CHẬP ĐIỆN!', 'SHORT CIRCUIT!'), '#1f4fd1', 16);
+      shake(4);
+      sfx('zap');
+    });
+    return 0.15;
+  },
+  holy: f => {
+    fx({ k: 'bubble', f, c: '#9ad7cf', d: 0.9 });
+    fx({ k: 'cross', x: f.px, y: f.py - 50, c: '#46d17a', sz: 30, d: 0.9 });
+    fx({ k: 'shout', x: f.px, y: f.py - 20, c: '#ff3b30', d: 0.6 });
+    sfx('shield');
+    return 0.1;
+  },
+  xetnghiem: (f, t) => {
+    arc(f, t, '🧪', 0.38, { h: 70, spin: 10 });
+    later(0.38, () => {
+      fx({ k: 'wave', x: t.px, y: t.py, r: CELL * 1.5, c: '#46ff7a', d: 0.6 });
+      fx({ k: 'bubbles', x: t.px, y: t.py - 20, c: '#46ff7a', d: 1, n: 14 });
+      burst(t.px, t.py - 16, ['#46ff7a', '#d8ffe0'], 16, 160, { sz: 4, d: 0.5 });
+      sfx('splash');
+    });
+    return 0.38;
+  },
+  phache: f => {
+    icon(f.px, f.py - 60, '🧋', 34, 0.9);
+    ALLY(f).forEach((a, i) => {
+      fx({ k: 'pillar', x: a.px, y: a.py + 10, w: 40, c: 'rgba(217,179,140,.7)', d: 0.8, dl: i * 0.04 });
+      burst(a.px, a.py - 30, '#6b3b22', 3, 40, { glyph: '●', g: -40, sz: 8, d: 0.8, dl: i * 0.04 });
+    });
+    sfx('heal');
+    return 0.15;
+  },
+  xebanhmi: (f, t) => {
+    arc(f, t, '🥪', 0.32, { h: 50, spin: 12 });
+    later(0.32, () => {
+      fx({ k: 'punch', x: t.px, y: t.py - 20, c: '#ffb347', d: 0.3, big: 1 });
+      burst(t.px, t.py - 20, ['#ffb347', '#c8a165', '#46d17a'], 14, 180, { sz: 4, d: 0.45 });
+      stampT(t.px, t.py - 64, L('NÓNG GIÒN!', 'FRESH & HOT!'), '#e8452c', 16);
+      sfx('punch');
+    });
+    return 0.32;
+  },
+  thungan: f => {
+    const a = ALLY(f).reduce((p, q) => (q.hp / q.maxHp < p.hp / p.maxHp ? q : p));
+    fx({ k: 'beam', x1: f.px, y1: f.py - 24, x2: a.px, y2: a.py - 24, c: '#46d17a', d: 0.4 });
+    burst(f.px, f.py - 40, '#ffd21f', 8, 120, { glyph: 'coin', up: 80, sz: 6, d: 0.7 });
+    later(0.2, () => fx({ k: 'cross', x: a.px, y: a.py - 30, c: '#46d17a', sz: 26, d: 0.8 }));
+    sfx('cash');
+    return 0.2;
+  },
+  moigioi: (f, t) => {
+    fall(t.px, t.py - 20, '🏠', 50, 0.45, 0.05);
+    later(0.4, () => {
+      fx({ k: 'wave', x: t.px, y: t.py, r: CELL * 1.1, c: '#c9a227', d: 0.5 });
+      burst(t.px, t.py - 10, '#c8a165', 14, 170, { up: 60, sz: 4, d: 0.5 });
+      stampT(t.px, t.py - 66, L('ĐÃ CỌC!', 'SOLD!'), '#c9a227', 18);
+      shake(5);
+      sfx('punch');
+    });
+    return 0.4;
+  },
+  helpdesk: f => {
+    fx({ k: 'bubble', f, c: '#7b5cf0', d: 0.9 });
+    fx({ k: 'orbit', f, glyph: '🔄', n: 3, r: 30, sz: 18, d: 1.2 });
+    stampT(f.px, f.py - 64, L('RESTART', 'REBOOT'), '#7b5cf0', 16);
+    sfx('beep');
+    return 0.1;
+  },
+  data: f => {
+    fx({ k: 'chart', x: f.px, y: f.py - 40, c: '#38e0ff', d: 1.2 });
+    ALLY(f).forEach((a, i) => fx({ k: 'ibeam', f: a, c: '#38e0ff', d: 1, dl: i * 0.04 }));
+    sfx('scan');
+    return 0.2;
+  },
+  giamthi: (f, t) => {
+    fx({
+      k: 'cone',
+      x: f.px,
+      y: f.py - 24,
+      a: Math.atan2(t.py - f.py, t.px - f.px),
+      len: CELL * 2,
+      c: '#ffd21f',
+      d: 0.4,
+      fill: 1,
+    });
+    later(0.15, () => {
+      icon(t.px, t.py - 60, '🔍', 34, 0.7);
+      stampT(t.px, t.py - 70, L('QUAY CÓP!', 'CHEATING!'), '#d7262e', 18);
+      fx({ k: 'xslash', x: t.px, y: t.py - 20, c: '#ffd21f', d: 0.35, big: 1 });
+      sfx('whistle');
+    });
+    return 0.15;
+  },
+  thuthu: (f, t) => {
+    arc(f, t, '📕', 0.36, { h: 70, spin: 9, sz: 34 });
+    later(0.36, () => {
+      fx({ k: 'punch', x: t.px, y: t.py - 20, c: '#7a4a26', d: 0.32, big: 1 });
+      burst(t.px, t.py - 24, '#fffdf5', 10, 160, { glyph: ['A', 'B', 'C', '?'], g: 120, sz: 10, d: 0.7 });
+      stampT(t.px, t.py - 64, L('SUỴT!', 'SHHH!'), '#a0703f', 20);
+      shake(5);
+      sfx('punch');
+    });
+    return 0.36;
+  },
+  tapvu: f => {
+    fx({ k: 'splat', x: f.px, y: f.py, r: CELL * 1.4, c: 'rgba(120,200,255,.55)', d: 1.2, seed: Math.random() * 99 });
+    fx({ k: 'swirl', f, c: '#4aa3e8', d: 0.8 });
+    fx({ k: 'bubbles', x: f.px, y: f.py - 10, c: '#d8f3ff', d: 1, n: 12 });
+    stampT(f.px, f.py - 64, L('SÀN ƯỚT!', 'WET FLOOR!'), '#4aa3e8', 16);
+    sfx('splash');
+    return 0.2;
+  },
+  phapche: f => {
+    icon(f.px, f.py - 60, '⚖️', 32, 0.8);
+    stampT(f.px, f.py - 80, L('HỎA TỐC', 'URGENT'), '#d7262e', 16);
+    sfx('type');
+    return 0.15;
+  },
 };

@@ -17,6 +17,22 @@ function shake(v) {
 function ftext(x, y, s, c, big, huge) {
   fx({ k: 'txt', x: x + (Math.random() * 16 - 8), y, s: String(s), c, d: huge ? 1.2 : big ? 1.3 : 0.85, big, huge });
 }
+/* Vết tích còn đọng trên sàn sau khi chiêu trúng: vết cháy nứt, khói, tàn lửa (k:'scar').
+   r: bán kính (px bàn cờ), c: màu chiêu, stun: có choáng (thêm vòng xoáy vàng).
+   Vết mới gần vết cũ thì "làm mới" vết cũ thay vì chồng thêm; tối đa 14 vết cùng lúc. */
+function residue(x, y, r, c, stun) {
+  if (!C) return;
+  const scars = C.fx.filter(e => e.k === 'scar'),
+    near = scars.find(e => Math.abs(e.x - x) < 26 && Math.abs(e.y - y) < 26);
+  if (near) {
+    if (near.t > 0) near.t = Math.min(near.t, near.d * 0.12);
+    near.r = Math.max(near.r, r);
+    near.stun = near.stun || !!stun;
+    return;
+  }
+  if (scars.length >= 14) return;
+  fx({ k: 'scar', x, y, r, c, stun: !!stun, d: 3.4 + Math.random() * 0.8, seed: Math.random() * 1000 });
+}
 function burst(x, y, c, n, spd, o = {}) {
   n = Math.max(2, Math.round(n * (0.45 + 0.55 * VS)));
   for (let i = 0; i < n; i++) {
@@ -29,7 +45,7 @@ function burst(x, y, c, n, spd, o = {}) {
       vx: Math.cos(a) * s,
       vy: Math.sin(a) * s - (o.up || 0),
       g: o.g ?? 260,
-      c,
+      c: Array.isArray(c) ? rnd(c) : c,
       sz: o.sz || 3,
       d: o.d || 0.5,
       glyph: o.glyph ? (Array.isArray(o.glyph) ? rnd(o.glyph) : o.glyph) : null,

@@ -20,6 +20,28 @@ defineUnits('kd', [
     look: { acc: ['headset'], hs: 'neat', body: '#5aa0e6' },
   },
   {
+    id: 'thungan',
+    cost: 1,
+    role: 'hc',
+    prop: '💵',
+    name: { vi: 'Thu Ngân', en: 'Cashier' },
+    skill: {
+      name: { vi: 'Hoàn Tiền', en: 'Cashback' },
+      desc: {
+        vi: 'Hồi {v} máu cho đồng minh yếu nhất và kiếm {g1} vàng.',
+        en: 'Heal the weakest ally for {v} and earn {g1} gold.',
+      },
+      m: 60,
+      ct: 0.5,
+      sm: 0.15,
+      fx: [
+        { t: 'heal', v: 380 },
+        { t: 'gold', v: 1 },
+      ],
+    },
+    look: { hs: 'bun', acc: ['glasses'], body: '#d4a72c' },
+  },
+  {
     id: 'marketing',
     cost: 2,
     role: 'rm',
@@ -34,6 +56,25 @@ defineUnits('kd', [
       fx: [{ t: 'multi', v: 300, n: 3, g: '💬' }],
     },
     look: { hat: 'beanie', hc: '#ff4fa0', body: '#ffb000' },
+  },
+  {
+    id: 'moigioi',
+    cost: 2,
+    role: 'dl',
+    prop: '🏠',
+    name: { vi: 'Môi Giới BĐS', en: 'Realtor' },
+    skill: {
+      name: { vi: 'Chốt Lô Góc', en: 'Corner Lot Deal' },
+      desc: {
+        vi: 'Lao tới kẻ địch yếu nhất, gây {v1} sát thương.',
+        en: 'Dash to the weakest enemy, dealing {v1} damage.',
+      },
+      m: 50,
+      ct: 0.35,
+      sm: 0.15,
+      fx: [{ t: 'blink' }, { t: 'nuke', v: 480 }],
+    },
+    look: { acc: ['shades'], hs: 'neat', body: '#c9a227' },
   },
   {
     id: 'ketoan',

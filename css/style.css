@@ -2670,3 +2670,19 @@ body.inlobby {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- sân 3D: #cv3 (WebGL) nằm dưới, #cv là lớp HUD trong suốt nhận input ---------- */
+#cv {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+#stamp {
+  z-index: 2;
+}
+#cv3 {
+  position: absolute;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 0;
+}

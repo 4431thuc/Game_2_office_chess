@@ -17,6 +17,25 @@ defineUnits('it', [
     look: { hat: 'cap', hc: '#ff7a1a', acc: ['phones'] },
   },
   {
+    id: 'helpdesk',
+    cost: 1,
+    role: 'bk',
+    prop: '🔧',
+    name: { vi: 'IT Helpdesk', en: 'IT Helpdesk' },
+    skill: {
+      name: { vi: 'Tắt Đi Bật Lại', en: 'Turn It Off and On' },
+      desc: { vi: 'Nhận khiên {v} và khiêu khích {t1} giây.', en: 'Gain a {v} shield and taunt for {t1}s.' },
+      m: 60,
+      ct: 0.35,
+      sm: 0.35,
+      fx: [
+        { t: 'shield', v: 550 },
+        { t: 'taunt', v: 3 },
+      ],
+    },
+    look: { hat: 'cap', hc: '#7b5cf0', acc: ['headset', 'glasses'], body: '#5b4bb0' },
+  },
+  {
     id: 'tester',
     cost: 2,
     role: 'dl',
@@ -56,6 +75,28 @@ defineUnits('it', [
       ],
     },
     look: { hat: 'hood', acc: ['glasses', 'beard'] },
+  },
+  {
+    id: 'data',
+    cost: 2,
+    role: 'hc',
+    prop: '📊',
+    name: { vi: 'Phân Tích Dữ Liệu', en: 'Data Analyst' },
+    skill: {
+      name: { vi: 'Dashboard Thời Gian Thực', en: 'Live Dashboard' },
+      desc: {
+        vi: 'Toàn đội nhận khiên {v} và +{v1}% sát thương {d1} giây.',
+        en: 'The whole team gains a {v} shield and +{v1}% damage for {d1}s.',
+      },
+      m: 70,
+      ct: 0.7,
+      sm: 0.15,
+      fx: [
+        { t: 'shieldAll', v: 200 },
+        { t: 'teamDmg', v: 0.15, d: 3 },
+      ],
+    },
+    look: { acc: ['glasses', 'phones'], hs: 'long', body: '#2b2350' },
   },
   {
     id: 'devops',

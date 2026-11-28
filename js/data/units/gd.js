@@ -20,6 +20,25 @@ defineUnits('gd', [
     look: { hs: 'bun', body: '#ff9ec7' },
   },
   {
+    id: 'giamthi',
+    cost: 1,
+    role: 'dl',
+    prop: '🔍',
+    name: { vi: 'Giám Thị', en: 'Exam Proctor' },
+    skill: {
+      name: { vi: 'Bắt Quả Tang', en: 'Caught Red-Handed' },
+      desc: {
+        vi: 'Lao tới kẻ địch yếu nhất, {v1} sát thương và choáng {s1} giây.',
+        en: 'Dash to the weakest enemy, {v1} damage and {s1}s stun.',
+      },
+      m: 60,
+      ct: 0.4,
+      sm: 0.15,
+      fx: [{ t: 'blink' }, { t: 'nuke', v: 300, s: 1 }],
+    },
+    look: { acc: ['glasses'], hs: 'bun', body: '#5b6b7a' },
+  },
+  {
     id: 'theduc',
     cost: 2,
     role: 'bk',
@@ -57,6 +76,22 @@ defineUnits('gd', [
       fx: [{ t: 'nuke', v: 450 }],
     },
     look: { hs: 'long', acc: ['glasses'], body: '#c48a4a' },
+  },
+  {
+    id: 'thuthu',
+    cost: 2,
+    role: 'cc',
+    prop: '📚',
+    name: { vi: 'Thủ Thư', en: 'Librarian' },
+    skill: {
+      name: { vi: 'Ném Từ Điển', en: 'Dictionary Throw' },
+      desc: { vi: '{v} sát thương và choáng {s} giây.', en: '{v} damage and {s}s stun.' },
+      m: 60,
+      ct: 0.5,
+      sm: 0.15,
+      fx: [{ t: 'nuke', v: 440, s: 1.5 }],
+    },
+    look: { hs: 'long', acc: ['glasses'], body: '#7a4a26', dress: 1 },
   },
   {
     id: 'chunhiem',

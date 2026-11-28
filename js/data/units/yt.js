@@ -17,6 +17,29 @@ defineUnits('yt', [
     look: { hat: 'nurse', hs: 'bun', body: '#ffc2d4' },
   },
   {
+    id: 'holy',
+    cost: 1,
+    role: 'bk',
+    prop: '🩹',
+    name: { vi: 'Hộ Lý', en: 'Orderly' },
+    skill: {
+      name: { vi: 'Đẩy Băng Ca', en: 'Stretcher Rush' },
+      desc: {
+        vi: 'Nhận khiên {v}, khiêu khích {t1} giây và tự hồi {v2} máu.',
+        en: 'Gain a {v} shield, taunt for {t1}s and heal self {v2}.',
+      },
+      m: 60,
+      ct: 0.35,
+      sm: 0.35,
+      fx: [
+        { t: 'shield', v: 450 },
+        { t: 'taunt', v: 3 },
+        { t: 'healSelf', v: 200 },
+      ],
+    },
+    look: { hat: 'band', acc: ['gloves'], body: '#9ad7cf' },
+  },
+  {
     id: 'duocsi',
     cost: 2,
     role: 'rm',
@@ -31,6 +54,25 @@ defineUnits('yt', [
       fx: [{ t: 'nuke', v: 300, s: 2 }],
     },
     look: { acc: ['glasses', 'mask'], hs: 'neat', body: '#eaf6f4' },
+  },
+  {
+    id: 'xetnghiem',
+    cost: 2,
+    role: 'rm',
+    prop: '🧪',
+    name: { vi: 'KTV Xét Nghiệm', en: 'Lab Technician' },
+    skill: {
+      name: { vi: 'Mẫu Thử Sủi Bọt', en: 'Fizzing Sample' },
+      desc: {
+        vi: '{v} sát thương và choáng {s} giây kẻ địch trong {r} ô quanh mục tiêu.',
+        en: '{v} damage and {s}s stun to enemies within {r} tile(s) of the target.',
+      },
+      m: 70,
+      ct: 0.7,
+      sm: 0.15,
+      fx: [{ t: 'aoe', v: 300, r: 1, s: 1 }],
+    },
+    look: { acc: ['goggles', 'gloves'], hs: 'neat', body: '#ffffff' },
   },
   {
     id: 'bacsi',

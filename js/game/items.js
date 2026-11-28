@@ -79,7 +79,7 @@ document.addEventListener('pointermove', e => {
   if (idrag.el) {
     idrag.el.style.left = e.clientX + 'px';
     idrag.el.style.top = e.clientY + 'px';
-    const [lx, ly] = loc(e);
+    const [lx, ly] = loc(e, true);
     itemHover = hit(lx, ly);
   }
 });
@@ -97,6 +97,6 @@ document.addEventListener('pointerup', e => {
   }
   const r = cv.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-  const [lx, ly] = loc(e);
+  const [lx, ly] = loc(e, true);
   equipAt(d.i, hit(lx, ly));
 });

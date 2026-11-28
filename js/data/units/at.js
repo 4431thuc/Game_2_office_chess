@@ -33,6 +33,28 @@ defineUnits('at', [
     look: { hat: 'band', acc: ['gloves'], body: '#7fb3d5' },
   },
   {
+    id: 'phache',
+    cost: 1,
+    role: 'hc',
+    prop: '🧋',
+    name: { vi: 'Pha Chế', en: 'Barista' },
+    skill: {
+      name: { vi: 'Trà Sữa Full Topping', en: 'Fully Loaded Milk Tea' },
+      desc: {
+        vi: 'Hồi {v} máu toàn đội, +{v1}% tốc đánh {d1} giây.',
+        en: 'Heal the team {v}, +{v1}% attack speed for {d1}s.',
+      },
+      m: 70,
+      ct: 0.6,
+      sm: 0.15,
+      fx: [
+        { t: 'healAll', v: 160 },
+        { t: 'teamAS', v: 0.15, d: 3 },
+      ],
+    },
+    look: { hat: 'cap', hc: '#6b3b22', acc: ['beard'], body: '#d9b38c' },
+  },
+  {
     id: 'shipper',
     cost: 2,
     role: 'dl',
@@ -50,6 +72,25 @@ defineUnits('at', [
       fx: [{ t: 'blink' }, { t: 'nuke', v: 520 }],
     },
     look: { hat: 'helmet', hc: '#00a651', body: '#00a651' },
+  },
+  {
+    id: 'xebanhmi',
+    cost: 2,
+    role: 'cc',
+    prop: '🥪',
+    name: { vi: 'Bán Bánh Mì', en: 'Bánh Mì Vendor' },
+    skill: {
+      name: { vi: 'Bánh Mì Thập Cẩm', en: 'Loaded Bánh Mì' },
+      desc: { vi: '{v} sát thương và tự hồi {v1} máu.', en: '{v} damage and heal self {v1}.' },
+      m: 60,
+      ct: 0.5,
+      sm: 0.15,
+      fx: [
+        { t: 'nuke', v: 400 },
+        { t: 'healSelf', v: 220 },
+      ],
+    },
+    look: { hat: 'band', acc: ['mustache'], body: '#ffb347' },
   },
   {
     id: 'daubep',

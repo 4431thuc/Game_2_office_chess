@@ -1,4 +1,4 @@
-/* ---------- sprites ---------- */
+/* ---------- nhân vật: màu đồng phục, ngoại hình (LOOK), chân dung 2D cho bảng thống kê ---------- */
 const DPR = Math.min(2, window.devicePixelRatio || 1);
 const EMO = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const UNI = {
@@ -21,8 +21,7 @@ const hash = s => {
   for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return h;
 };
-const SPR = {},
-  PORT = {};
+const PORT = {};
 function ell(x, cx, cy, rx, ry, a0, a1) {
   x.beginPath();
   x.ellipse(cx, cy, rx, ry, 0, a0 ?? 0, a1 ?? Math.PI * 2);
@@ -617,18 +616,8 @@ function paint(x, d, sk) {
   x.textBaseline = 'middle';
   x.fillText(d.prop, 79, 72);
 }
-function sprite(d, sk) {
-  const key = d.id + '|' + (sk || '');
-  if (SPR[key]) return SPR[key];
-  const S = Math.round(CELL * DPR * 1.6),
-    c = document.createElement('canvas');
-  c.width = c.height = S;
-  const x = c.getContext('2d');
-  x.scale(S / 100, S / 100);
-  paint(x, d, sk);
-  return (SPR[key] = c);
-}
-function portrait(d, sk) {
+/* chân dung 2D vẽ tay — chỉ còn dùng ở bảng thống kê trận. Ảnh nhân vật khác: portrait()/sprite() 3D (render3d/portrait3d.js) */
+function portrait2d(d, sk) {
   if (sk === undefined) sk = skinOf(d);
   const key = d.id + '|' + (sk || '');
   if (PORT[key]) return PORT[key];

@@ -36,6 +36,25 @@ defineUnits('vp', [
     look: { hat: 'guard', body: '#1d2a52' },
   },
   {
+    id: 'tapvu',
+    cost: 1,
+    role: 'cc',
+    prop: '🧹',
+    name: { vi: 'Tạp Vụ', en: 'Janitor' },
+    skill: {
+      name: { vi: 'Sàn Mới Lau', en: 'Wet Floor' },
+      desc: {
+        vi: '{v} sát thương và choáng {s} giây kẻ địch sát bên.',
+        en: '{v} damage and {s}s stun to adjacent enemies.',
+      },
+      m: 60,
+      ct: 0.4,
+      sm: 0.15,
+      fx: [{ t: 'aoeSelf', v: 220, r: 1, s: 1 }],
+    },
+    look: { hat: 'cap', hc: '#4aa3e8', acc: ['gloves'], body: '#6c8a9e' },
+  },
+  {
     id: 'hr',
     cost: 2,
     role: 'hc',
@@ -56,6 +75,25 @@ defineUnits('vp', [
       ],
     },
     look: { hs: 'bun', acc: ['glasses'], body: '#b7d3f2' },
+  },
+  {
+    id: 'phapche',
+    cost: 2,
+    role: 'rm',
+    prop: '⚖️',
+    name: { vi: 'Pháp Chế', en: 'Legal Counsel' },
+    skill: {
+      name: { vi: 'Công Văn Hỏa Tốc', en: 'Urgent Notice' },
+      desc: {
+        vi: 'Gửi công văn tới {n} kẻ địch, mỗi kẻ {v} sát thương.',
+        en: 'Send notices to {n} enemies, {v} damage each.',
+      },
+      m: 70,
+      ct: 0.7,
+      sm: 0.15,
+      fx: [{ t: 'multi', v: 280, n: 3, g: '📜' }],
+    },
+    look: { hs: 'neat', acc: ['glasses'], body: '#3a4a6a' },
   },
   {
     id: 'thuky',

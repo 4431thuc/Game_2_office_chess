@@ -5,13 +5,14 @@ function hit(lx, ly) {
     return { a: 'board', i: Math.floor(ly / CELL) * 7 + Math.floor(lx / CELL) };
   return null;
 }
-function loc(e) {
-  const r = cv.getBoundingClientRect();
-  return [((e.clientX - r.left) * TW) / r.width - PX, ((e.clientY - r.top) * TH) / r.height - PT];
+/* Toạ độ chuột → toạ độ bàn cờ (px, gốc tại góc trên-trái sàn). Ở chế độ 3D: raycast xuống mặt sàn;
+   pickUnits=true thì ưu tiên trúng thân tướng (để chọn / thả vật phẩm). */
+function loc(e, pickUnits) {
+  return R3D.ready ? R3D.loc(e, pickUnits) : [-999, -999];
 }
 cv.addEventListener('pointerdown', e => {
   if (G.over) return;
-  const [lx, ly] = loc(e),
+  const [lx, ly] = loc(e, true),
     h = hit(lx, ly);
   if (!h) return;
   if (selItem != null) {

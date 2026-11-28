@@ -40,7 +40,7 @@ function doCombo(s, k, a, b) {
     lv = (a.star + b.star) / 2,
     PW = (90 + 70 * lv) * (1 + G.round * 0.04);
   VS = 1;
-  fx({ k: 'dim', d: 1.5 });
+  fx({ k: 'combo', key: k, side: s, a, b, d: 2.6 }); // màn trình diễn 3D (render3d/combo3d.js)
   fx({ k: 'beam', x1: a.px, y1: a.py - 24, x2: b.px, y2: b.py - 24, c: T.c, d: 0.9 });
   fx({ k: 'charge', f: a, c: T.c, d: 0.7 });
   fx({ k: 'charge', f: b, c: T.c, d: 0.7 });

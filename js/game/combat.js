@@ -129,6 +129,7 @@ function applySkill(f, fxl, m, t0) {
       damage(f, t, e.v * m, '#ffd84d');
       stunT(t, e.s);
       fx({ k: 'ring', x: t.px, y: t.py - 20, r: 30, c, d: 0.35 });
+      residue(t.px, t.py, 24, c, e.s);
       if (!VIS[f.d.id]) sfx('nuke');
       if (e.s) sfx('stun');
     }
@@ -140,6 +141,7 @@ function applySkill(f, fxl, m, t0) {
           damage(f, x, e.v * m, '#ffd84d');
           stunT(x, e.s);
         });
+      residue(c0.px, c0.py, Math.min(110, (e.r + 0.6) * CELL * 0.62), c, e.s);
       if (e.s) sfx('stun');
     }
     if (e.t === 'all') {
@@ -147,6 +149,7 @@ function applySkill(f, fxl, m, t0) {
         icon(x.px, x.py - 30, '🔨', 30, 0.7);
         damage(f, x, e.v * m, '#ffd84d');
         stunT(x, e.s);
+        residue(x.px, x.py, 20, c, e.s);
       });
     }
     if (e.t === 'shieldAll') {
@@ -188,8 +191,12 @@ function applySkill(f, fxl, m, t0) {
     if (e.t === 'drain' && t) {
       const d = damage(f, t, e.v * m, '#ffd84d');
       heal(f, d, f);
+      residue(t.px, t.py, 18, c);
     }
-    if (e.t === 'exec' && t) damage(f, t, (e.v + e.p * (t.maxHp - t.hp)) * m, '#ff5a5f');
+    if (e.t === 'exec' && t) {
+      damage(f, t, (e.v + e.p * (t.maxHp - t.hp)) * m, '#ff5a5f');
+      residue(t.px, t.py, 26, '#ff3b30');
+    }
     if (e.t === 'selfDmg') {
       f.hp = Math.max(1, f.hp - f.maxHp * e.p);
       burst(f.px, f.py - 20, '#777', 10, 60, { g: -40, sz: 6, d: 0.8 });
@@ -214,6 +221,7 @@ function applySkill(f, fxl, m, t0) {
             });
             burst(tg.px, tg.py - 20, '#d6ccff', 10, 180, { sz: 3, d: 0.4 });
             damage(f, tg, e.v * m, '#ffd84d');
+            residue(tg.px, tg.py, 16, '#b8a4ff');
             sfx('zap');
           });
         } else if (e.mode === 'sky') {
@@ -222,6 +230,7 @@ function applySkill(f, fxl, m, t0) {
             if (!tg.alive) return;
             burst(tg.px, tg.py - 20, c, 8, 140, { sz: 3, d: 0.4 });
             damage(f, tg, e.v * m, '#ffd84d');
+            residue(tg.px, tg.py, 16, c);
             sfx('slash');
           });
         } else

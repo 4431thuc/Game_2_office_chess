@@ -42,6 +42,25 @@ defineUnits('xd', [
     look: { hat: 'conical', acc: ['towel'], body: '#3d6d99' },
   },
   {
+    id: 'thoson',
+    cost: 1,
+    role: 'rm',
+    prop: '🖌️',
+    name: { vi: 'Thợ Sơn', en: 'Painter' },
+    skill: {
+      name: { vi: 'Phun Sơn', en: 'Spray Paint' },
+      desc: {
+        vi: 'Phun sơn: {v} sát thương lên mục tiêu và kẻ địch trong {r} ô.',
+        en: 'Spray paint: {v} damage to the target and enemies within {r} tile(s).',
+      },
+      m: 60,
+      ct: 0.6,
+      sm: 0.15,
+      fx: [{ t: 'aoe', v: 260, r: 1 }],
+    },
+    look: { hat: 'cap', hc: '#ffffff', acc: ['mask'], body: '#f1ede2' },
+  },
+  {
     id: 'cotthep',
     cost: 2,
     role: 'cc',
@@ -59,6 +78,25 @@ defineUnits('xd', [
       fx: [{ t: 'aoe', v: 320, r: 1, s: 1.5 }],
     },
     look: { hat: 'hard', hc: '#d7262e', acc: ['goggles', 'gloves'], body: '#e2621a' },
+  },
+  {
+    id: 'thodien',
+    cost: 2,
+    role: 'dl',
+    prop: '🔌',
+    name: { vi: 'Thợ Điện', en: 'Electrician' },
+    skill: {
+      name: { vi: 'Chập Điện', en: 'Short Circuit' },
+      desc: {
+        vi: 'Lao tới kẻ địch yếu nhất, {v1} sát thương và choáng {s1} giây.',
+        en: 'Dash to the weakest enemy, {v1} damage and {s1}s stun.',
+      },
+      m: 60,
+      ct: 0.4,
+      sm: 0.15,
+      fx: [{ t: 'blink' }, { t: 'nuke', v: 400, s: 1 }],
+    },
+    look: { hat: 'hard', hc: '#ffd21f', acc: ['gloves', 'goggles'], body: '#1f4f8a' },
   },
   {
     id: 'bim',

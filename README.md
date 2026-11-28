@@ -4,7 +4,9 @@ Game **cờ nhân phẩm (auto chess)** lấy bối cảnh văn phòng Việt Na
 
 Game chạy hoàn toàn trên trình duyệt, không cần server, không cần cài đặt. Có tiếng Việt và tiếng Anh.
 
-![thể loại](https://img.shields.io/badge/thể_loại-auto_chess-d7262e) ![công nghệ](https://img.shields.io/badge/HTML5-Canvas_2D-1f4fd1) ![ngôn ngữ](https://img.shields.io/badge/ngôn_ngữ-VI_%2F_EN-ffd84d)
+Sân chơi, nhân vật, đồ vật theo chủ đề map, hiệu ứng chiêu và chiêu kết hợp đều dựng 3D bằng **Three.js**: nhân vật chibi tô kiểu hoạt hình có viền đen, bóng đổ, hiệu ứng phát sáng (bloom), camera tự cận cảnh khi tướng mạnh tung chiêu. Ảnh nhân vật trên thẻ CV, ở sảnh và cửa hàng cũng render từ model 3D. Cần trình duyệt hỗ trợ WebGL.
+
+![thể loại](https://img.shields.io/badge/thể_loại-auto_chess-d7262e) ![công nghệ](https://img.shields.io/badge/Three.js-WebGL-1f4fd1) ![ngôn ngữ](https://img.shields.io/badge/ngôn_ngữ-VI_%2F_EN-ffd84d)
 
 ---
 
@@ -85,17 +87,36 @@ Mỗi tướng có **1 ngành** (ô vuông) và **1 vai trò** (tam giác). Đư
 
 **Chiêu kết hợp:** khi có từ 2 tướng khác nhau cùng tộc hệ trên sàn, thỉnh thoảng họ phối hợp tung một chiêu đặc biệt, ví dụ *Sập Server*, *Lẩu Thập Cẩm*, *Họp Ban Giám Đốc*.
 
-### Danh sách tướng hiện tại (38)
+### Danh sách tướng hiện tại (52)
+
+Tướng in **đậm** là tướng mới thêm (mỗi ngành một tướng 1 vàng và một tướng 2 vàng).
 
 | Ngành | 1 vàng | 2 vàng | 3 vàng | 4 vàng | 5 vàng |
 |---|---|---|---|---|---|
-| Xây Dựng | Thợ Hồ, Phụ Hồ | Thợ Cốt Thép | Kỹ Sư BIM | Kỹ Sư Kết Cấu | Chủ Thầu |
-| Y Tế | Y Tá | Dược Sĩ | Bác Sĩ | BS Phẫu Thuật | GĐ Bệnh Viện |
-| Ẩm Thực | Phục Vụ, Rửa Bát | Shipper | Đầu Bếp | Bếp Trưởng | — |
-| Kinh Doanh | Sale | Marketing | Kế Toán | Trưởng Phòng KD | CEO |
-| IT | Intern IT | Tester, Dev Backend | DevOps | Hacker | CTO |
-| Giáo Dục | Bảo Mẫu | GV Thể Dục, Gia Sư | GV Chủ Nhiệm | Giáo Sư | — |
-| Văn Phòng | Lễ Tân, Bảo Vệ | Nhân Sự HR | Thư Ký | Trợ Lý GĐ | Chủ Tịch HĐQT |
+| Xây Dựng | Thợ Hồ, Phụ Hồ, **Thợ Sơn** | Thợ Cốt Thép, **Thợ Điện** | Kỹ Sư BIM | Kỹ Sư Kết Cấu | Chủ Thầu |
+| Y Tế | Y Tá, **Hộ Lý** | Dược Sĩ, **KTV Xét Nghiệm** | Bác Sĩ | BS Phẫu Thuật | GĐ Bệnh Viện |
+| Ẩm Thực | Phục Vụ, Rửa Bát, **Pha Chế** | Shipper, **Bán Bánh Mì** | Đầu Bếp | Bếp Trưởng | — |
+| Kinh Doanh | Sale, **Thu Ngân** | Marketing, **Môi Giới BĐS** | Kế Toán | Trưởng Phòng KD | CEO |
+| IT | Intern IT, **IT Helpdesk** | Tester, Dev Backend, **Phân Tích Dữ Liệu** | DevOps | Hacker | CTO |
+| Giáo Dục | Bảo Mẫu, **Giám Thị** | GV Thể Dục, Gia Sư, **Thủ Thư** | GV Chủ Nhiệm | Giáo Sư | — |
+| Văn Phòng | Lễ Tân, Bảo Vệ, **Tạp Vụ** | Nhân Sự HR, **Pháp Chế** | Thư Ký | Trợ Lý GĐ | Chủ Tịch HĐQT |
+
+| Tướng mới | Vai trò | Kỹ năng |
+|---|---|---|
+| Thợ Sơn | Remote | *Phun Sơn*: sát thương diện rộng quanh mục tiêu |
+| Thợ Điện | Đâm Lén | *Chập Điện*: lao tới địch yếu nhất, gây sát thương và choáng |
+| Hộ Lý | Bảo Kê | *Đẩy Băng Ca*: khiên, khiêu khích, tự hồi máu |
+| KTV Xét Nghiệm | Remote | *Mẫu Thử Sủi Bọt*: sát thương diện rộng và choáng |
+| Pha Chế | Hậu Cần | *Trà Sữa Full Topping*: hồi máu toàn đội, tăng tốc đánh |
+| Bán Bánh Mì | Cày Cuốc | *Bánh Mì Thập Cẩm*: sát thương và tự hồi máu |
+| Thu Ngân | Hậu Cần | *Hoàn Tiền*: hồi máu đồng minh yếu nhất, kiếm 1 vàng |
+| Môi Giới BĐS | Đâm Lén | *Chốt Lô Góc*: lao tới địch yếu nhất, sát thương lớn |
+| IT Helpdesk | Bảo Kê | *Tắt Đi Bật Lại*: khiên và khiêu khích |
+| Phân Tích Dữ Liệu | Hậu Cần | *Dashboard Thời Gian Thực*: khiên toàn đội, tăng sát thương |
+| Giám Thị | Đâm Lén | *Bắt Quả Tang*: lao tới địch yếu nhất, sát thương và choáng |
+| Thủ Thư | Cày Cuốc | *Ném Từ Điển*: sát thương và choáng |
+| Tạp Vụ | Cày Cuốc | *Sàn Mới Lau*: sát thương và choáng địch đứng sát bên |
+| Pháp Chế | Remote | *Công Văn Hỏa Tốc*: bắn 3 địch, mỗi địch nhận sát thương |
 
 ### Vật phẩm
 
@@ -128,12 +149,16 @@ js/
   data/               dữ liệu thuần: tộc hệ, tướng, luật, meta, hiệu ứng kỹ năng
     units/<ngành>.js  mỗi ngành một file; thêm tướng ở đây
   game/               logic: trạng thái, kinh tế, chiến đấu, combo, vật phẩm
-  render/             vẽ Canvas 2D: sprite, bàn cờ, hiệu ứng
+  render/             lớp HUD 2D, texture mặt bàn, bố cục, vòng lặp frame, sảnh
+  render3d/           Three.js: sân, đồ vật theo map, nhân vật chibi 3D, ảnh chân dung,
+                      hiệu ứng chiêu và chiêu kết hợp, HUD
   ui/                 DOM: bảng, thẻ CV, input, sảnh, modal
   audio/              âm thanh tổng hợp bằng Web Audio, không dùng file
   i18n/               bản dịch tiếng Anh
+vendor/three.min.js   Three.js r187 + bloom, đóng gói sẵn (chạy được bằng file://)
 legacy/               file HTML gốc (một file) để đối chiếu
 tools/smoke-test.js   test tự động bằng trình duyệt headless
+tools/three-entry.js  nguồn để đóng gói lại vendor/three.min.js
 ```
 
 Chi tiết kiến trúc, quy ước và cách mở rộng nằm trong [CLAUDE.md](CLAUDE.md).
@@ -153,5 +178,10 @@ Cần Node 22+ và Chrome hoặc Edge.
 
 - [x] Tách file HTML gốc thành dự án nhiều file, giữ nguyên cơ chế và hình ảnh.
 - [x] Dữ liệu tướng khai báo theo từng ngành, có kiểm tra hợp lệ khi nạp.
-- [ ] Thêm tướng 1 và 2 vàng cho các ngành còn mỏng (Y Tế, Kinh Doanh, Ẩm Thực, Giáo Dục).
-- [ ] Làm lại hình ảnh tướng và hiệu ứng bằng **Three.js** (3D), giữ nguyên lớp logic.
+- [x] Thêm mỗi ngành một tướng 1 vàng và một tướng 2 vàng (14 tướng mới).
+- [x] Trong trận không còn bong bóng thoại; thoại chỉ xuất hiện lúc chuẩn bị.
+- [x] Sân chơi, nhân vật và hiệu ứng chiêu bằng **Three.js**, giữ nguyên lớp logic.
+- [x] Ảnh nhân vật trên thẻ CV, sảnh, cửa hàng, cut-in bằng render 3D.
+- [x] Đồ vật 3D theo chủ đề từng map quanh sân.
+- [x] Hiệu ứng 3D riêng cho 13 chiêu kết hợp; hoạt ảnh ném/bắn cho tướng đánh xa.
+- [x] Bỏ chế độ đồ hoạ 2D trong trận (chỉ còn chân dung 2D ở bảng thống kê).

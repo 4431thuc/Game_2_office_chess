@@ -11,26 +11,13 @@ function chatPos(o) {
     ? [cx(o.i % 7), cy(Math.floor(o.i / 7)) - 42]
     : [o.i * SLOT + SLOT / 2, BENCHY + SLOT / 2 - 30];
 }
-function drawChat(dt) {
-  if (C && !C.over) {
-    if (C.spot || C.cut) {
-      if (CHAT && !CHAT.f) CHAT = null;
-      return;
-    }
-    if (!CHAT || !CHAT.f) {
-      if (CHAT && !CHAT.f) CHAT = null;
-      if (NOW > CHATN) {
-        const al = C.f.filter(f => f.alive && !f.casting);
-        if (al.length > 1) {
-          const a = rnd(al),
-            en = al.filter(f => f.side !== a.side).sort((p, q) => d2(p, a) - d2(q, a))[0];
-          CHAT = { f: 1, a: { f: a }, b: en ? { f: en } : null, line: rnd(FIGHT), t: NOW };
-        }
-        CHATN = NOW + 5 + Math.random() * 3;
-      }
-    }
-  } else if (C && C.over) CHAT = null;
-  else {
+/* Thoại chỉ xuất hiện lúc chuẩn bị. Trong trận đấu không hiện bong bóng thoại (FIGHT giữ lại để dùng sau).
+   xy(x, y) đổi toạ độ bàn cờ sang toạ độ vẽ: 2D giữ nguyên, 3D chiếu lên màn hình (R3D). */
+function drawChat(dt, xy = (x, y) => [x, y]) {
+  if (C) {
+    CHAT = null;
+    return;
+  } else {
     if (CHAT && CHAT.f) CHAT = null;
     if (!CHAT && NOW > CHATN && !drag) {
       const L2 = [];
@@ -62,28 +49,12 @@ function drawChat(dt) {
     CHAT = null;
     return;
   }
-  const fs = C ? 14 : 15,
-    sd = pb && Math.abs(pa[0] - pb[0]) < 150;
-  if (e < 3.6)
-    bubble(
-      ctx,
-      clamp(pa[0], 40, BW - 40),
-      pa[1],
-      L(l[0], l[2]),
-      pb && sd ? (pa[0] <= pb[0] ? -1 : 1) : 0,
-      fs,
-      CHAT.f && CHAT.a.f.side ? '#ffe3e3' : '#fffdf5',
-    );
-  if (pb && e > 1.4 && e < 4.4)
-    bubble(
-      ctx,
-      clamp(pb[0], 40, BW - 40),
-      pb[1],
-      L(l[1], l[3]),
-      sd ? (pb[0] < pa[0] ? -1 : 1) : 0,
-      fs,
-      CHAT.f && CHAT.b.f.side ? '#ffe3e3' : '#fffdf5',
-    );
+  const fs = 15,
+    sd = pb && Math.abs(pa[0] - pb[0]) < 150,
+    qa = xy(clamp(pa[0], 40, BW - 40), pa[1]),
+    qb = pb && xy(clamp(pb[0], 40, BW - 40), pb[1]);
+  if (e < 3.6) bubble(ctx, qa[0], qa[1], L(l[0], l[2]), pb && sd ? (pa[0] <= pb[0] ? -1 : 1) : 0, fs);
+  if (pb && e > 1.4 && e < 4.4) bubble(ctx, qb[0], qb[1], L(l[1], l[3]), sd ? (pb[0] < pa[0] ? -1 : 1) : 0, fs);
 }
 function lobActors(w) {
   const n = Math.min(7, Math.max(3, Math.floor(w / 130)));

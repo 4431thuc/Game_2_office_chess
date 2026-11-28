@@ -162,7 +162,7 @@ function tryCombine(tmp) {
             else G[l.a][l.i] = null;
           });
           if (keep.a === 'tmp') {
-            const fi = G.bench.indexOf(null);
+            const fi = benchSlotFor(keep.u.id);
             G.bench[fi] = keep.u;
             tmp.u = null;
           }
@@ -187,6 +187,25 @@ function tryCombine(tmp) {
   }
   return any;
 }
+/* Ghế trống cho tướng vừa mua: nếu ghế chờ đã có tướng cùng id thì chọn ghế trống gần nó nhất
+   (hoà thì ưu tiên bên trái); nếu không thì lấp ghế trống từ phải sang trái. Trả về -1 khi ghế đầy. */
+function benchSlotFor(id) {
+  const empty = [],
+    same = [];
+  G.bench.forEach((u, i) => (u ? u.id === id && same.push(i) : empty.push(i)));
+  if (!empty.length) return -1;
+  if (!same.length) return empty[empty.length - 1];
+  let best = -1,
+    bestDist = Infinity;
+  for (const e of empty) {
+    const dist = Math.min(...same.map(s => Math.abs(s - e)));
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = e;
+    }
+  }
+  return best;
+}
 function buy(i) {
   if (G.over) return;
   const id = G.shop[i];
@@ -198,7 +217,7 @@ function buy(i) {
   }
   if (G.pool[id] <= 0) return toast(L('Hết hồ sơ ứng viên này', 'No more candidates of this kind'));
   const u = { uid: G.uid++, id, star: 1 },
-    fi = G.bench.indexOf(null);
+    fi = benchSlotFor(id);
   if (fi < 0) {
     const pool = [...G.bench, ...(C ? [] : G.board)].filter(x => x && x.id === id),
       have = Math.max(pool.filter(x => x.star === 1).length, pool.filter(x => x.star === 2).length);
