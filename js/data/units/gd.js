@@ -1,0 +1,102 @@
+/* Ngành Giáo Dục (gd) — mỗi phần tử là một tướng. Xem CLAUDE.md > "Thêm tướng mới". */
+defineUnits('gd', [
+  {
+    id: 'baomau',
+    cost: 1,
+    role: 'hc',
+    prop: '🧸',
+    name: { vi: 'Bảo Mẫu', en: 'Nanny' },
+    skill: {
+      name: { vi: 'Ru Ngủ', en: 'Lullaby' },
+      desc: {
+        vi: 'Ru mục tiêu ngủ {s} giây, gây {v} sát thương.',
+        en: 'Put the target to sleep for {s}s, dealing {v} damage.',
+      },
+      m: 60,
+      ct: 0.5,
+      sm: 0.15,
+      fx: [{ t: 'nuke', v: 120, s: 2.5 }],
+    },
+    look: { hs: 'bun', body: '#ff9ec7' },
+  },
+  {
+    id: 'theduc',
+    cost: 2,
+    role: 'bk',
+    prop: '📯',
+    name: { vi: 'GV Thể Dục', en: 'PE Teacher' },
+    skill: {
+      name: { vi: 'Chạy 10 Vòng', en: 'Run 10 Laps' },
+      desc: {
+        vi: 'Khiên {v}, khiêu khích {t1} giây, choáng kẻ địch sát bên {s2} giây.',
+        en: 'Shield {v}, taunt {t1}s, stun adjacent enemies {s2}s.',
+      },
+      m: 60,
+      ct: 0.35,
+      sm: 0.35,
+      fx: [
+        { t: 'shield', v: 500 },
+        { t: 'taunt', v: 3 },
+        { t: 'aoeSelf', v: 150, r: 1, s: 1 },
+      ],
+    },
+    look: { hat: 'sport', acc: ['whistle'], body: '#d7262e' },
+  },
+  {
+    id: 'giasu',
+    cost: 2,
+    role: 'rm',
+    prop: '📖',
+    name: { vi: 'Gia Sư', en: 'Tutor' },
+    skill: {
+      name: { vi: 'Kèm 1-1', en: 'One-on-One' },
+      desc: { vi: 'Bài giảng xuyên tâm: {v} sát thương.', en: 'Piercing lecture: {v} damage.' },
+      m: 60,
+      ct: 0.5,
+      sm: 0.15,
+      fx: [{ t: 'nuke', v: 450 }],
+    },
+    look: { hs: 'long', acc: ['glasses'], body: '#c48a4a' },
+  },
+  {
+    id: 'chunhiem',
+    cost: 3,
+    role: 'bk',
+    prop: '📏',
+    name: { vi: 'GV Chủ Nhiệm', en: 'Homeroom Teacher' },
+    skill: {
+      name: { vi: 'Thước Kẻ Thần Thánh', en: 'Mighty Ruler' },
+      desc: {
+        vi: 'Khiên {v}, {v1} sát thương và choáng {s1} giây kẻ địch sát bên.',
+        en: 'Shield {v}, {v1} damage and {s1}s stun to adjacent enemies.',
+      },
+      m: 70,
+      ct: 0.35,
+      sm: 0.35,
+      fx: [
+        { t: 'shield', v: 350 },
+        { t: 'aoeSelf', v: 300, r: 1, s: 1.5 },
+      ],
+    },
+    look: { hs: 'long', body: '#f4f7ff', dress: 1 },
+  },
+  {
+    id: 'giaosu',
+    cost: 4,
+    role: 'rm',
+    prop: '🎓',
+    name: { vi: 'Giáo Sư', en: 'Professor' },
+    skill: {
+      name: { vi: 'Bảo Vệ Luận Án', en: 'Thesis Defense' },
+      desc: {
+        vi: '{v} sát thương lên mục tiêu và kẻ địch trong {r} ô.',
+        en: '{v} damage to the target and enemies within {r} tiles.',
+      },
+      m: 80,
+      ct: 0.9,
+      sm: 0.15,
+      fx: [{ t: 'aoe', v: 620, r: 2 }],
+    },
+    look: { hat: 'grad', acc: ['glasses', 'beard'], hair: '#d9d4cc' },
+  },
+]);
