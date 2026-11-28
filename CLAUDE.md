@@ -26,12 +26,12 @@ Tất cả file JS là **classic script** (không phải ES module) và **dùng 
 | File | Nội dung |
 |---|---|
 | `js/core/config.js` | Hình học bàn cờ (`CELL=72`, `COLS=7`, `ROWS=8`, `BW`, `BH`, `BENCHY`, `SLOT`), `$`, `LANG`/`L(vi,en)`, `SET`, `rnd`, `clamp` |
-| `js/data/traits.js` | `TR`: 13 tộc hệ (`k:'g'` là ngành, `k:'r'` là vai trò) với mốc `th`, giá trị `v` và mô tả `f`. `RB`: chỉ số gốc theo vai trò. `TC`: màu theo giá, `RANK` |
+| `js/data/traits.js` | `TR`: 13 tộc hệ (`k:'g'` là ngành, `k:'r'` là vai trò) với mốc `th`, giá trị `v` và mô tả `f`. `TRE`: emoji của từng tộc hệ (`TR[k].e`), dùng thay chữ viết tắt ở bảng tộc hệ, thẻ CV, huy hiệu dưới chân tướng, chiêu kết hợp. `RB`: chỉ số gốc theo vai trò. `TC`: màu theo giá, `RANK` |
 | `js/data/units/registry.js` | `UNIT_DEFS`, `defineUnits(trait, list)` |
 | `js/data/units/<ngành>.js` | Tướng của từng ngành, mỗi ngành một file: `xd yt at kd it gd vp` |
 | `js/data/units/index.js` | Kiểm tra dữ liệu, rồi dựng `RAW` → `U` (danh sách), `UD` (theo id), `CREEP_LOOK`, `UNIT_EN`; khai báo 3 quái PvE `kh dt tt` |
 | `js/data/rules.js` | `ODDS` (tỉ lệ giá theo cấp), `XPN`, `POOLN` (số bản mỗi tướng theo giá), `SM` (hệ số sao), scale kỹ năng `scaleFx`, `skillText`, `BOTS`, `WAVES` |
-| `js/ui/helpers.js` | `gcol`, `shp`, `badgeSVG` (huy hiệu tộc hệ) |
+| `js/ui/helpers.js` | `gcol`, `shp` (chip emoji tộc hệ), `badgeSVG` (huy hiệu tộc hệ) |
 | `js/game/stats.js` | `stats(d, star)`: máu, công, tốc đánh, tầm, giáp theo vai trò × giá × sao |
 | `js/audio/audio.js` | `AU`, `sfx(name)`, nhạc nền thủ tục |
 | `js/render/sprites.js` | `UNI` (màu đồng phục theo ngành), `LOOK`, `paint()` vẽ chibi 2D, `portrait2d()` (chỉ dùng cho bảng thống kê trận) |
@@ -59,6 +59,7 @@ Tất cả file JS là **classic script** (không phải ES module) và **dùng 
 | `js/render3d/board3d.js` | `B3`: bàn (texture = `paintBG` của theme), khung gỗ, sàn nhà, ghế chờ, ô sáng khi kéo; `mergeGeo()` |
 | `js/render3d/props3d.js` | `PROPS` (đồ vật 3D: bàn làm việc, sofa, máy trộn bê tông, giường bệnh, nồi lẩu, tủ server, bảng đen, tòa kính, lồng đèn Tết...), `PROPS_BY_THEME`, `B3.placeProps()` (13 vị trí quanh sân), `B3.tickProps()` (đèn nháy, lồng đèn đung đưa, hơi nồi) |
 | `js/render3d/chibi.js` | `CHIBI`: dựng model từ `LOOK` + `UNI` + `SKINT` (cache hình học theo id+skin), toon shading, viền đen. Mũ dựng riêng rồi thu gọn (mũ ôm đầu chỉ hạ chiều cao, mũ đội đỉnh thu nhỏ 74%) để không che tướng phía sau |
+| `js/render3d/chibi-block.js` | **Kiểu nhân vật mặc định**: khối hộp bo góc. `CHIBI.buildBlock` (cùng 6 bộ phận + điểm xoay như `CHIBI.build`, nên hoạt ảnh/chân dung dùng chung), mặt là texture canvas `BLK.face` dán lên đầu (ria, râu, khẩu trang vẽ trên mặt). Đủ mọi mũ và phụ kiện của `LOOK`. Đổi kiểu: `CHIBI.setStyle('block' \| 'chibi')` (lưu `localStorage` `ccs-style`) |
 | `js/render3d/portrait3d.js` | `PR3`: WebGL context nhỏ thứ hai; `portrait(d, sk)` (dataURL nửa người cho thẻ CV/hồ sơ/sảnh/cửa hàng) và `sprite(d, sk)` (canvas toàn thân cho sảnh động, xem trước skin, cut-in), có cache |
 | `js/render3d/units3d.js` | `U3`: đồng bộ view tướng từ `G`/`C` mỗi frame, hoạt ảnh (đi, đánh cận chiến, **ném/bắn khi đánh xa** qua `f._shot`, niệm chú, choáng, chết), vòng tộc hệ, khiên |
 | `js/render3d/fx3d.js` | `FX3`: handler 3D cho từng loại hiệu ứng `fx({k})`, hạt instanced, đạn bay, vùng cảnh báo |
@@ -109,7 +110,7 @@ Tất cả file JS là **classic script** (không phải ES module) và **dùng 
    - `hs` (kiểu tóc): `neat bun bald long spiky`
    - `body`, `hc` (màu mũ), `hair` (màu tóc), `dress: 1`
 
-   Bỏ `look` thì tướng mặc đồng phục mặc định của ngành (`UNI`). `look` điều khiển model 3D (`CHIBI.build()` trong `js/render3d/chibi.js`: `switch (K.hat)` và các khối `has('...')`) và chân dung 2D ở bảng thống kê (`paint()`). Kiểu mũ/phụ kiện mới: vẽ ở `CHIBI.build()` (bắt buộc) và `paint()` (để bảng thống kê khớp).
+   Bỏ `look` thì tướng mặc đồng phục mặc định của ngành (`UNI`). `look` điều khiển model 3D (`CHIBI.build()` trong `js/render3d/chibi.js`: `switch (K.hat)` và các khối `has('...')`) và chân dung 2D ở bảng thống kê (`paint()`). Kiểu mũ/phụ kiện mới: vẽ ở `CHIBI.buildBlock()` (`chibi-block.js`, kiểu mặc định), `CHIBI.build()` (kiểu chibi cũ) và `paint()` (để bảng thống kê khớp). Mũ khối hộp giữ thấp (đỉnh ≤ `top + 0.25`) để không che tướng phía sau và không bị cắt ở ảnh chân dung.
 5. **Hiệu ứng riêng (tuỳ chọn):** thêm `VIS.<id> = (f, t) => { ...; return delay }` trong `js/data/skill-vis.js`. Không có thì dùng hiệu ứng mặc định. `delay` (giây) là thời điểm sát thương được áp dụng, để khớp với hình ảnh. Chỉ dùng các loại `k` đã có handler (danh sách ở mục Renderer 3D).
 6. **Kiểm tra:** mở DevTools và xem cảnh báo `[units]` (do `validateUnits` phát ra), rồi chạy `node tools/smoke-test.js --rounds 10`.
 
@@ -121,7 +122,7 @@ Những thứ tự cập nhật theo danh sách tướng: pool, shop, bot, cửa
 
 Phải sửa ở nhiều nơi:
 
-- `TR` (mốc, giá trị, mô tả), và hiệu ứng thật trong `applyTraits` (`combat-setup.js`) hoặc `nextRound` (cho kiểu như `kd` cộng vàng)
+- `TR` (mốc, giá trị, mô tả) + emoji trong `TRE`, và hiệu ứng thật trong `applyTraits` (`combat-setup.js`) hoặc `nextRound` (cho kiểu như `kd` cộng vàng)
 - `RB` nếu là vai trò mới
 - `UNI` (màu đồng phục ngành)
 - `COMBO`, `applyCombo` và màn trình diễn `COMBO3D[key]` (`render3d/combo3d.js`)
@@ -145,7 +146,7 @@ Logic không vẽ gì. Nó chỉ ghi trạng thái (`G`, `C.f[*].px/py/hp/...`) 
   - **Vết tích sau chiêu (`scar`):** `applySkill` gọi `residue(x, y, r, c, stun)` sau mỗi đòn gây sát thương (`nuke aoe aoeSelf all drain exec multi`). Handler vẽ vết cháy tối, vết nứt phát sáng màu chiêu nguội dần trong ~1,6 s, sóng lan, khói và tàn lửa lặp lại; chiêu có choáng thêm vòng xoáy vàng. Vết sống 3,4–4,2 s rồi mờ dần ở 40% cuối.
   - **Choáng:** không đi qua `C.fx`. `U3.stunFx` (`units3d.js`) đọc `f.stun` và vẽ vòng sáng + 5 sao + 2 💫 bay vòng trên đầu (bật ra lúc dính, co lại khi hết), vòng xoáy và 12 vạch đếm ngược thời gian choáng dưới chân. `U3.pose` đổi tư thế: dừng bước, tay buông, người chao đảo, đầu lắc vòng; vừa tỉnh thì lắc đầu.
   - `reduceMotion3d` (`textures.js`) = người dùng bật giảm chuyển động: bớt khói/tàn lửa và giảm biên độ lắc.
-- **Chiêu kết hợp:** `doCombo` đẩy `fx({k:'combo', key, side, a, b, d:2.6})`. Phần chung: vòng phép có ký hiệu tộc hệ dưới hai tướng + huy hiệu tộc hệ (vuông = ngành, tam giác = vai trò) bay lên. Phần riêng `COMBO3D[key](e, g) → upd(tt)` với `tt` = giây kể từ lúc sát thương áp dụng (0,75 s sau khi bắt đầu, âm = đang chuẩn bị). Có sẵn `e._al` / `e._ec` (tâm đội ta / địch) và `e._ac` (giữa hai tướng).
+- **Chiêu kết hợp:** `doCombo` đẩy `fx({k:'combo', key, side, a, b, d:2.6})`. Phần chung: vòng phép có ký hiệu tộc hệ dưới hai tướng + huy hiệu tộc hệ (khối vuông = ngành, lăng trụ tam giác = vai trò, mang emoji tộc hệ) bay lên. Phần riêng `COMBO3D[key](e, g) → upd(tt)` với `tt` = giây kể từ lúc sát thương áp dụng (0,75 s sau khi bắt đầu, âm = đang chuẩn bị). Có sẵn `e._al` / `e._ec` (tâm đội ta / địch) và `e._ac` (giữa hai tướng).
 - **Đồ vật quanh sân:** mô tả bằng danh sách khối trong `PROPS` (`props3d.js`), vật liệu dùng chung (cache). Map mới: thêm danh sách tên đồ vật vào `PROPS_BY_THEME`.
 - **Bloom:** chỉ những vật liệu có màu > 1 (tạo bằng `gmat(color, op, add, boost)` với `boost` ≈ 2–2,8) mới phát sáng. Ngưỡng bloom 1,15 để bề mặt được chiếu sáng thường (da, mũ trắng) không bị cháy. Hiệu ứng xuất hiện trên nhiều tướng cùng lúc (khiên) để `boost` < 1, nếu không chồng lên nhau sẽ loá trắng. `R3D.flash()` tự giới hạn cường độ ≤ 3 vì đèn chiếu mặt bàn sáng quá cũng làm bloom loang.
 - **Hiệu năng:** model mỗi tướng là 6 mesh gộp sẵn (cache theo id+skin) + 6 mesh viền; đèn chớp `R3D.flash()` dùng pool 3 đèn cố định (không thêm/bớt đèn lúc chạy vì sẽ phải biên dịch lại shader). Máy cảm ứng hoặc ≤ 4 nhân CPU dùng `R3D.low`: pixel ratio 1,25, shadow map 1024, tắt antialias.

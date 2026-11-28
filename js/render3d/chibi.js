@@ -87,8 +87,9 @@ const G3 = (() => {
   };
 })();
 CHIBI.build = function (d, sk) {
-  const key = d.id + '|' + (sk || '');
+  const key = d.id + '|' + (sk || '') + '|' + this.style;
   if (this.cache[key]) return this.cache[key];
+  if (this.style === 'block') return (this.cache[key] = this.buildBlock(d, sk)); // chibi-block.js
   const K = this.colors(d, sk),
     has = a => K.acc.includes(a),
     torso = PartKit(),
@@ -339,15 +340,38 @@ CHIBI.instance = function (d, sk) {
     head = mk(g.head, torso, [0, 0.36, 0]);
   armL.rotation.z = -0.18;
   armR.rotation.z = 0.18;
+  // kiểu block: mặt là texture dán phẳng lên mặt trước đầu; độ trong suốt / phát sáng chép theo mat mỗi frame
+  let faceMat = null;
+  if (g.face) {
+    faceMat = new THREE.MeshToonMaterial({
+      map: g.face.tex,
+      gradientMap: this.toonGrad(),
+      transparent: true,
+      alphaTest: 0.05,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(g.face.w, g.face.h), faceMat);
+    face.position.set(0, g.face.y, g.face.z);
+    face.onBeforeRender = () => {
+      faceMat.opacity = mat.opacity;
+      faceMat.emissive.copy(mat.emissive);
+    };
+    head.add(face);
+  }
   // đạo cụ (emoji) cầm tay phải
   const prop = spriteOf(TX.emoji(d.prop || '❔'), 0.3);
   prop.position.set(0.06, -0.24, 0.1);
   armR.add(prop);
   const s = g.boss ? 1.1 : 1;
   root.scale.setScalar(s);
-  return { root, body, torso, head, armL, armR, legL, legR, mat, om, prop, base: s };
+  return { root, body, torso, head, armL, armR, legL, legR, mat, om, prop, base: s, faceMat };
 };
 CHIBI.dispose = function (inst) {
+  if (inst.faceMat) {
+    inst.faceMat.dispose();
+    inst.head.children.forEach(c => c.material === inst.faceMat && c.geometry.dispose());
+  }
   inst.mat.dispose();
   inst.om.dispose();
   inst.prop.material.dispose();

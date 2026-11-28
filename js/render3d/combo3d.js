@@ -46,10 +46,11 @@ TX.sigil = k =>
         : x.moveTo(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92);
     }
     x.stroke();
-    x.font = '900 46px "Be Vietnam Pro",sans-serif';
+    x.font = `60px ${EMO}`;
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    x.fillText(TR[k] ? TR[k].a : '?', 128, 130);
+    x.fillStyle = '#fff';
+    x.fillText(TR[k] ? TR[k].e : '?', 128, 132);
   });
 
 const COMBO3D = {
@@ -549,7 +550,7 @@ H.combo = {
         T.k === 'g' ? FG.box : new THREE.CylinderGeometry(0.55, 0.55, 0.22, 3),
         smat(T.c, { glow: 0.9, metal: 1 }),
       ),
-      lbl = spriteOf(TX.text(T.a, '#ffffff'), 0.32);
+      lbl = spriteOf(TX.emoji(T.e), 0.42);
     shape.geometry.userData.own = T.k !== 'g';
     if (T.k === 'g') shape.scale.set(0.7, 0.7, 0.2);
     else shape.rotation.x = PI2;

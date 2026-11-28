@@ -191,68 +191,69 @@ let NOW = 0,
   hoverD = null,
   hoverT = null,
   PGOLD = null;
+/* Huy hiệu tộc hệ dưới chân tướng: ô màu (vuông bo góc = ngành, tròn = vai trò) + emoji của tộc hệ.
+   Đang kích mốc: viền huy chương phát sáng + vệt sáng lướt; chưa kích: xám mờ. */
 function mark(shape, x, y, s, c, t, k) {
   const mi = medalI(k, t),
+    r = s / 2,
     path = () => {
       ctx.beginPath();
-      if (shape === 'sq') ctx.rect(x - s / 2, y - s / 2, s, s);
-      else {
-        ctx.moveTo(x, y - s * 0.62);
-        ctx.lineTo(x + s * 0.62, y + s * 0.45);
-        ctx.lineTo(x - s * 0.62, y + s * 0.45);
-        ctx.closePath();
-      }
+      if (shape === 'sq') ctx.roundRect(x - r, y - r, s, s, s * 0.22);
+      else ctx.arc(x, y, r, 0, 7);
     };
   ctx.save();
   if (mi < 0) {
-    ctx.globalAlpha *= 0.75;
+    ctx.globalAlpha *= 0.8;
     path();
-    ctx.fillStyle = '#9a9488';
+    ctx.fillStyle = '#6f6a60';
     ctx.fill();
     ctx.strokeStyle = c;
     ctx.lineWidth = 1.6;
     ctx.stroke();
+  } else {
+    const m = MEDAL[mi],
+      p = 0.5 + 0.5 * Math.sin(NOW * 5 + x * 0.05);
+    ctx.shadowColor = m;
+    ctx.shadowBlur = (6 + mi * 4) * (0.6 + p * 0.8);
+    path();
+    ctx.strokeStyle = m;
+    ctx.lineWidth = 3.5 + mi;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    path();
+    ctx.fillStyle = c;
+    ctx.fill();
+    ctx.strokeStyle = '#1b1a17';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.save();
+    path();
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    const sx = x - s + ((NOW * (1 + mi) * 0.9 + x * 0.01) % 1.6) * s * 1.6;
+    ctx.beginPath();
+    ctx.moveTo(sx, y - s);
+    ctx.lineTo(sx + 3, y - s);
+    ctx.lineTo(sx - s * 0.6 + 3, y + s);
+    ctx.lineTo(sx - s * 0.6, y + s);
+    ctx.fill();
     ctx.restore();
-    return;
-  }
-  const m = MEDAL[mi],
-    p = 0.5 + 0.5 * Math.sin(NOW * 5 + x * 0.05);
-  ctx.shadowColor = m;
-  ctx.shadowBlur = (6 + mi * 4) * (0.6 + p * 0.8);
-  path();
-  ctx.strokeStyle = m;
-  ctx.lineWidth = 4 + mi;
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-  path();
-  ctx.fillStyle = c;
-  ctx.fill();
-  ctx.strokeStyle = '#1b1a17';
-  ctx.lineWidth = 1.3;
-  ctx.stroke();
-  ctx.save();
-  path();
-  ctx.clip();
-  ctx.fillStyle = 'rgba(255,255,255,.6)';
-  const sx = x - s + ((NOW * (1 + mi) * 0.9 + x * 0.01) % 1.6) * s * 1.6;
-  ctx.beginPath();
-  ctx.moveTo(sx, y - s);
-  ctx.lineTo(sx + 3, y - s);
-  ctx.lineTo(sx - s * 0.6 + 3, y + s);
-  ctx.lineTo(sx - s * 0.6, y + s);
-  ctx.fill();
-  ctx.restore();
-  if (mi === 2) {
-    ctx.fillStyle = '#fff6b8';
-    ctx.font = 'bold 8px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (let i = 0; i < 2; i++) {
-      const a = NOW * 4 + i * Math.PI;
-      ctx.fillText('✦', x + Math.cos(a) * s * 0.95, y + Math.sin(a) * s * 0.7);
+    if (mi === 2) {
+      ctx.fillStyle = '#fff6b8';
+      ctx.font = 'bold 8px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 2; i++) {
+        const a = NOW * 4 + i * Math.PI;
+        ctx.fillText('✦', x + Math.cos(a) * s * 0.85, y + Math.sin(a) * s * 0.75);
+      }
     }
   }
+  if (mi < 0) ctx.globalAlpha *= 0.7;
+  ctx.font = `${Math.round(s * 0.66)}px ${EMO}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(TR[k].e, x, y + s * 0.04);
   ctx.restore();
 }
 function seeded(s) {

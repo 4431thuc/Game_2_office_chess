@@ -88,6 +88,23 @@ const TR = {
     f: v => `Cả đội +${v}% máu và sát thương`,
   },
 };
+/* Biểu tượng emoji của tộc hệ: dùng ở bảng tộc hệ, thẻ CV, huy hiệu dưới chân tướng */
+const TRE = {
+  xd: '🏗️',
+  yt: '🩺',
+  at: '🍜',
+  kd: '💰',
+  it: '💻',
+  gd: '📚',
+  vp: '📎',
+  bk: '🛡️',
+  cc: '💪',
+  rm: '🏠',
+  dl: '🗡️',
+  hc: '📦',
+  sep: '👑',
+};
+for (const k in TR) TR[k].e = TRE[k] || TR[k].a;
 const RB = {
   bk: { hp: 700, atk: 42, as: 0.6, rg: 1, ar: 35 },
   cc: { hp: 580, atk: 55, as: 0.72, rg: 1, ar: 20 },

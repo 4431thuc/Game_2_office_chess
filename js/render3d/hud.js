@@ -23,7 +23,7 @@ H3.units = function () {
     ctx.globalAlpha = alpha;
     // sao + huy hiệu tộc hệ dưới chân
     const ty = fy + 12 * s,
-      off = (w.star * 6 + 15) * s;
+      off = (w.star * 5 + 14) * s;
     ctx.font = `bold ${Math.round(12 * s + 1)}px "Be Vietnam Pro",sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -36,8 +36,8 @@ H3.units = function () {
     if (!f && !w.drag) {
       const tg = w.bench || w.side ? -1 : w.tg,
         tr = w.bench || w.side ? -1 : tierOf(d.r, PC[d.r] || 0);
-      if (d.g) mark('sq', fx - off, ty, (tg >= 0 ? 11 : 8) * s, TR[d.g].c, tg, d.g);
-      mark('tri', fx + off, ty, (tr >= 0 ? 12.5 : 9.5) * s, TR[d.r].c, tr, d.r);
+      if (d.g) mark('sq', fx - off, ty, (tg >= 0 ? 21 : 18) * s, TR[d.g].c, tg, d.g);
+      mark('tri', fx + off, ty, (tr >= 0 ? 21 : 18) * s, TR[d.r].c, tr, d.r);
     }
     // vật phẩm
     const its = f ? f.items : w.u ? w.u.items : w.foe ? w.foe.items : null;

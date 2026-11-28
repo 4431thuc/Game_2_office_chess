@@ -643,19 +643,26 @@ button:disabled {
   background: var(--tint);
   border: 1.5px solid var(--line);
 }
+/* chip tộc hệ: emoji trên nền màu (bo vuông = ngành, tròn = vai trò) */
 .sh {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
   background: var(--c);
   flex: none;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: -3px;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.35);
 }
 .sh.sq {
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
 }
 .sh.tri {
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-radius: 50%;
 }
 .sgrid {
   display: grid;

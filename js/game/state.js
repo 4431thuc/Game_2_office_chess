@@ -187,24 +187,37 @@ function tryCombine(tmp) {
   }
   return any;
 }
-/* Ghế trống cho tướng vừa mua: nếu ghế chờ đã có tướng cùng id thì chọn ghế trống gần nó nhất
-   (hoà thì ưu tiên bên trái); nếu không thì lấp ghế trống từ phải sang trái. Trả về -1 khi ghế đầy. */
+/* Ghế cho tướng vừa mua (có thể dời tướng khác trên ghế chờ). Trả về -1 khi ghế đầy.
+   - Ghế chờ đã có tướng cùng id: đặt ngay cạnh nó, đẩy các tướng khác tên giữa nó và ghế trống
+     gần nhất lùi một ô về phía ghế trống đó (hoà thì ưu tiên đặt bên phải).
+   - Tướng đã có (chỉ trên sàn): lấp ghế trống từ trái sang.
+   - Tướng mới hoàn toàn: lấp ghế trống từ phải sang. */
 function benchSlotFor(id) {
   const empty = [],
     same = [];
   G.bench.forEach((u, i) => (u ? u.id === id && same.push(i) : empty.push(i)));
   if (!empty.length) return -1;
-  if (!same.length) return empty[empty.length - 1];
-  let best = -1,
-    bestDist = Infinity;
-  for (const e of empty) {
-    const dist = Math.min(...same.map(s => Math.abs(s - e)));
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = e;
-    }
+  if (!same.length) {
+    const owned = G.board.some(u => u && u.id === id);
+    return owned ? empty[0] : empty[empty.length - 1];
   }
-  return best;
+  let s = -1,
+    e = -1,
+    best = Infinity;
+  for (const ei of empty)
+    for (const si of same) {
+      const d = Math.abs(si - ei) + (ei < si ? 0.1 : 0);
+      if (d < best) [best, s, e] = [d, si, ei];
+    }
+  const dir = e > s ? 1 : -1,
+    slot = s + dir;
+  // dời các tướng ở (slot .. e) một ô về phía ghế trống e
+  for (let j = e; j !== slot; j -= dir) {
+    G.bench[j] = G.bench[j - dir];
+    if (sel && sel.a === 'bench' && sel.i === j - dir) sel = { a: 'bench', i: j };
+  }
+  G.bench[slot] = null;
+  return slot;
 }
 function buy(i) {
   if (G.over) return;

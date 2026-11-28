@@ -34,7 +34,9 @@ const _a = new THREE.Vector3(),
 const mesh = (g, m) => new THREE.Mesh(g, m);
 const bb = o => o.quaternion.copy(R3D.camera.quaternion); // billboard
 const fadeOut = k => (k > 0.75 ? (1 - k) / 0.25 : 1);
-const setOp = (o, a) => o.traverse(m => m.material && (m.material.opacity = a * (m.material.userData.a ?? 1)));
+// material có thể là mảng (mesh nhiều mặt, vd. đồng xu combo Kinh Doanh)
+const setOp = (o, a) =>
+  o.traverse(m => m.material && [].concat(m.material).forEach(mt => (mt.opacity = a * (mt.userData.a ?? 1))));
 function gm(c, op = 1, add = true, boost = 2.2, extra) {
   const m = gmat(c, op, add, boost, extra);
   m.userData.a = m.opacity;
@@ -73,7 +75,21 @@ FX3.begin = function () {
     R3D.fxRoot.add(FX3.parts);
   }
 };
+/* Một hiệu ứng lỗi không được làm chết vòng lặp rAF (cả màn chơi sẽ đứng hình):
+   báo lỗi một lần cho mỗi loại k rồi cho hiệu ứng đó hết hạn ngay. */
+FX3.failed = {};
 FX3.draw = function (e, k) {
+  try {
+    FX3.drawOne(e, k);
+  } catch (err) {
+    if (!FX3.failed[e.k]) {
+      FX3.failed[e.k] = 1;
+      console.error(`[fx3d] hiệu ứng '${e.k}' lỗi, đã bỏ qua:`, err);
+    }
+    e.t = e.d; // tickFx sẽ gỡ ở frame sau
+  }
+};
+FX3.drawOne = function (e, k) {
   if (e.k === 'part') return FX3.part(e, k);
   const h = FX3.H[e.k];
   if (!h) return;
@@ -107,7 +123,8 @@ FX3.end = function () {
     if (o) {
       R3D.fxRoot.remove(o);
       o.traverse(m => {
-        if (m.material) m.material.dispose();
+        // material có thể là mảng (vd. đồng xu combo Kinh Doanh: cạnh + 2 mặt)
+        if (m.material) [].concat(m.material).forEach(mt => mt && mt.dispose && mt.dispose());
         if (m.geometry && m.geometry.userData.own) m.geometry.dispose();
       });
     }
